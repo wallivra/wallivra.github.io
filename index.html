@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Wallivra: Free Live Wallpapers for Mac Desktop</title>
+<meta name="description" content="Turn your Mac desktop and lock screen into moving art. 19 live wallpapers, free, keeps playing after you quit. Download Wallivra for macOS 14+.">
+<link rel="canonical" href="https://wallivra.github.io/">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Wallivra: Free Live Wallpapers for Mac Desktop">
+<meta property="og:description" content="Turn your Mac desktop and lock screen into moving art. 19 live wallpapers, free, keeps playing after you quit. Download Wallivra for macOS 14+.">
+<meta property="og:url" content="https://wallivra.github.io/">
+<meta property="og:image" content="https://wallivra.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Wallivra free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no payment and no account."}}, {"@type": "Question", "name": "Which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Macs with macOS 14 or later, both Apple silicon and Intel."}}, {"@type": "Question", "name": "Why does macOS warn me the first time?", "acceptedAnswer": {"@type": "Answer", "text": "This early build is not notarized by Apple yet. Open System Settings, go to Privacy & Security and click Open Anyway."}}, {"@type": "Question", "name": "Does the wallpaper stop when I quit the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on its own and keeps playing."}}, {"@type": "Question", "name": "Does it work on the lock screen?", "acceptedAnswer": {"@type": "Answer", "text": "Setting a wallpaper also sets it on your lock screen. Before macOS 26, macOS asks for your administrator password for this."}}, {"@type": "Question", "name": "Do I need an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, to download videos. The app keeps them on your Mac once fetched."}}]}</script>
+<style>
+:root{--line:#1f1f23;--panel:#0c0c0e;--muted:#8b8b93;--ink:#f5f5f7;--blue:#4a93ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:#000;color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.links{display:flex;gap:30px;font-size:14px;color:#d0d0d5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px);background:#e4e4e8}
+.btn.ghost{background:none;color:#fff;border:1px solid #333}
+.btn.ghost:hover{background:#141416}
+nav .btn{min-height:38px;padding:0 18px;font-size:14px}
+.hero{text-align:center;padding-top:28px}
+.mac{position:relative;aspect-ratio:16/9;max-width:960px;margin:0 auto;border-radius:22px;overflow:hidden;background:#111}
+.mac>video{width:100%;height:100%;object-fit:cover}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5% 0 4%;text-shadow:0 2px 20px rgba(0,0,0,.55);width:100%}
+.date{font-weight:600;font-size:clamp(12px,2vw,20px)}
+.time{display:block;font-weight:700;font-size:clamp(44px,11vw,118px);line-height:1;letter-spacing:-.03em;opacity:.92}
+.hint{font-size:13px;opacity:.85}
+.desk{position:absolute;inset:0;display:none}
+.open .lock{display:none}
+.open .desk{display:block}
+.bar{display:flex;justify-content:space-between;gap:8px;padding:6px 14px;font-size:12px;background:rgba(0,0,0,.35)}
+.dock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(20,20,22,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:94%}
+.dk{width:86px;min-width:0}
+.dk img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto;border-radius:10px;border:2px solid transparent}
+.dk[aria-pressed=true] img{border-color:#fff}
+.dk span{display:none}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.06;letter-spacing:-.035em;margin-top:36px}
+.lead{max-width:580px;margin:18px auto 28px;color:var(--muted);font-size:18px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.fine{margin-top:14px;font-size:13px;color:var(--muted)}
+section{padding-top:130px}
+h2{text-align:center;font-size:clamp(28px,4.2vw,44px);line-height:1.15;letter-spacing:-.025em;margin-bottom:36px}
+h2 span{display:block;color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:0 auto 28px;padding:4px;border-radius:999px;background:#141416;flex-wrap:wrap}
+.tabs button{padding:8px 22px;border-radius:999px;font-size:14px;color:var(--muted)}
+.tabs button[aria-pressed=true],.tabs button[aria-selected=true]{background:#2c2c30;color:#fff}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot img{width:100%;height:auto}
+.cap{text-align:center;color:var(--muted);margin-top:16px}
+.lib{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.wp div{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel)}
+.wp img,.wp video{width:100%;height:100%;object-fit:cover}
+.wp video{position:absolute;inset:0}
+.wp figcaption{display:flex;justify-content:space-between;gap:8px;padding:8px 2px 0;font-size:14px}
+.wp b{font-weight:500}.wp span{color:var(--muted)}
+.wp[hidden]{display:none}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.art{position:relative;height:200px;border-radius:18px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.screen{width:46%;aspect-ratio:16/10;border-radius:8px;background-size:cover;background-position:center;border:1px solid #333}
+.clock{display:flex;justify-content:center;padding-top:8px;font:700 22px/1 inherit;text-shadow:0 1px 8px #000}
+.pill{padding:8px 16px;border-radius:999px;background:#1c1c20;border:1px solid #2c2c30;font-size:13px}
+.three p{color:var(--muted);margin-top:16px}.three b{color:var(--ink)}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.grid li{background:#000;padding:26px}
+.grid h3{font-size:16px;margin-bottom:6px}.grid p{color:var(--muted);font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
+.nums b{display:block;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;line-height:1.1}
+.nums span{color:var(--muted)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--muted)}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1c1c20;color:#fff;font-weight:600;margin-bottom:14px}
+.steps b{display:block;color:var(--ink);margin-bottom:4px}
+.faq{max-width:720px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-size:22px}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);padding-bottom:20px}
+.end{text-align:center;padding-bottom:110px;background:radial-gradient(60% 55% at 50% 45%,#10131c,transparent)}
+.end img{margin:0 auto 26px}
+.end h2{margin-bottom:14px}
+footer{border-top:1px solid var(--line);padding:64px 0 36px;font-size:14px}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.cols h3{font-size:14px;margin-bottom:14px}
+.cols a,.cols p{display:block;color:var(--muted);margin-bottom:10px}
+.cols a:hover{color:#fff}
+.cols .brand{margin-bottom:14px;font-size:18px}
+.legal{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+@media (max-width:760px){.links{display:none}.cols{grid-template-columns:1fr 1fr}.cols>div:first-child{grid-column:1/-1}.mac{aspect-ratio:4/5}.dk{width:44px}.dock{gap:5px;padding:6px}section{padding-top:90px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="img/icon.png" alt="Wallivra icon" width="28" height="28">Wallivra</a>
+  <div class="links"><a href="#demo">Demo</a><a href="#wallpapers">Wallpapers</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="Wallivra.dmg" download>Download for Mac</a>
+</div></nav>
+<main>
+<div class="wrap hero">
+  <div class="mac">
+    <video id="hero" src="clips/ember-eyes.mp4" poster="posters/ember-eyes.jpg" muted loop playsinline preload="metadata" aria-label="Wallpaper preview"></video>
+    <button type="button" class="lock"><span><span class="date">Today</span><span class="time">00:00</span></span><span class="hint">Click to unlock</span></button>
+    <div class="desk">
+      <div class="bar"><button type="button" id="relock">Lock screen</button><span id="now"></span></div>
+      <div class="dock"><button type="button" class="dk" data-clip="ember-eyes" aria-label="Set Ember Eyes as wallpaper" aria-pressed="true"><img src="posters/ember-eyes.jpg" alt="" width="480" height="270" loading="lazy"><span>Ember Eyes</span></button><button type="button" class="dk" data-clip="porsche-panamera" aria-label="Set Porsche Panamera as wallpaper" aria-pressed="false"><img src="posters/porsche-panamera.jpg" alt="" width="480" height="270" loading="lazy"><span>Porsche Panamera</span></button><button type="button" class="dk" data-clip="satoru-gojo" aria-label="Set Satoru Gojo as wallpaper" aria-pressed="false"><img src="posters/satoru-gojo.jpg" alt="" width="480" height="270" loading="lazy"><span>Satoru Gojo</span></button><button type="button" class="dk" data-clip="violet-tears" aria-label="Set Violet Tears as wallpaper" aria-pressed="false"><img src="posters/violet-tears.jpg" alt="" width="480" height="270" loading="lazy"><span>Violet Tears</span></button><button type="button" class="dk" data-clip="porsche-911" aria-label="Set Porsche 911 as wallpaper" aria-pressed="false"><img src="posters/porsche-911.jpg" alt="" width="480" height="270" loading="lazy"><span>Porsche 911</span></button><button type="button" class="dk" data-clip="kakashi" aria-label="Set Kakashi as wallpaper" aria-pressed="false"><img src="posters/kakashi.jpg" alt="" width="480" height="270" loading="lazy"><span>Kakashi</span></button></div>
+    </div>
+  </div>
+  <h1>Live wallpapers.<br>Made to keep moving.</h1>
+  <p class="lead">19 video wallpapers for your Mac desktop and lock screen. Pick one, click once, and it stays alive even after you quit the app.</p>
+  <div class="actions"><a class="btn" href="Wallivra.dmg" download>Download for Mac</a><a class="btn ghost" href="#demo">See the app</a></div>
+  <p class="fine">Free · No account · macOS 14 or later · 4.2 MB</p>
+</div>
+
+<section id="demo" class="wrap">
+  <h2>See it in the app.<span>From browsing to your lock screen.</span></h2>
+  <div class="tabs" id="tabs"><button type="button" data-t="explore" aria-pressed="true">Explore</button><button type="button" data-t="preview" aria-pressed="false">Preview</button><button type="button" data-t="set" aria-pressed="false">Set it</button></div>
+  <div class="shot"><img id="shot" src="img/app-explore.jpg" alt="Wallivra collection with search and tag filters" width="1600" height="1047" loading="lazy"></div>
+  <p class="cap" id="cap">Browse the collection, search it, or filter by tag.</p>
+</section>
+
+<section id="wallpapers" class="wrap">
+  <h2>The whole collection.<span>Point at one to watch it move.</span></h2>
+  <div class="tabs" id="filters"><button type="button" aria-pressed="true" data-f="">All 19</button><button type="button" aria-pressed="false" data-f="Anime">Anime 16</button><button type="button" aria-pressed="false" data-f="Cars">Cars 3</button></div>
+  <div class="lib"><figure class="wp" data-cat="Anime" data-clip="ember-eyes" tabindex="0"><div><img src="posters/ember-eyes.jpg" alt="Ember Eyes live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Ember Eyes</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Cars" data-clip="porsche-panamera" tabindex="0"><div><img src="posters/porsche-panamera.jpg" alt="Porsche Panamera live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Porsche Panamera</b><span>Cars</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="satoru-gojo" tabindex="0"><div><img src="posters/satoru-gojo.jpg" alt="Satoru Gojo live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Satoru Gojo</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="violet-tears" tabindex="0"><div><img src="posters/violet-tears.jpg" alt="Violet Tears live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Violet Tears</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Cars" data-clip="porsche-911" tabindex="0"><div><img src="posters/porsche-911.jpg" alt="Porsche 911 live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Porsche 911</b><span>Cars</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="kakashi" tabindex="0"><div><img src="posters/kakashi.jpg" alt="Kakashi live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Kakashi</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="rain-warrior" tabindex="0"><div><img src="posters/rain-warrior.jpg" alt="Rain Warrior live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Rain Warrior</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Cars" data-clip="porsche-taycan" tabindex="0"><div><img src="posters/porsche-taycan.jpg" alt="Porsche Taycan live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Porsche Taycan</b><span>Cars</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="madara-uchiha" tabindex="0"><div><img src="posters/madara-uchiha.jpg" alt="Madara Uchiha live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Madara Uchiha</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="blue-rain" tabindex="0"><div><img src="posters/blue-rain.jpg" alt="Blue Rain live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Blue Rain</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="killua" tabindex="0"><div><img src="posters/killua.jpg" alt="Killua live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Killua</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="goku" tabindex="0"><div><img src="posters/goku.jpg" alt="Goku live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Goku</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="midnight-gaze" tabindex="0"><div><img src="posters/midnight-gaze.jpg" alt="Midnight Gaze live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Midnight Gaze</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="pain" tabindex="0"><div><img src="posters/pain.jpg" alt="Pain live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Pain</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="saitama-vs-doraemon" tabindex="0"><div><img src="posters/saitama-vs-doraemon.jpg" alt="Saitama vs Doraemon live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Saitama vs Doraemon</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="edison-vs-tesla" tabindex="0"><div><img src="posters/edison-vs-tesla.jpg" alt="Edison vs Tesla live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Edison vs Tesla</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="itachi-vs-gojo" tabindex="0"><div><img src="posters/itachi-vs-gojo.jpg" alt="Itachi vs Gojo live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Itachi vs Gojo</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="madara-vs-the-rumbling" tabindex="0"><div><img src="posters/madara-vs-the-rumbling.jpg" alt="Madara vs The Rumbling live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Madara vs The Rumbling</b><span>Anime</span></figcaption></figure><figure class="wp" data-cat="Anime" data-clip="saitama-vs-akaza" tabindex="0"><div><img src="posters/saitama-vs-akaza.jpg" alt="Saitama vs Akaza live wallpaper" width="480" height="270" loading="lazy"></div><figcaption><b>Saitama vs Akaza</b><span>Anime</span></figcaption></figure></div>
+</section>
+
+<section class="wrap">
+  <h2>Set it once.<span>It takes care of itself.</span></h2>
+  <div class="three">
+    <div><div class="art"><div class="screen" style="background-image:url(posters/violet-tears.jpg)"></div><div class="screen" style="background-image:url(posters/violet-tears.jpg)"><span class="clock">9:41</span></div></div><p><b>Desktop and lock screen.</b> One click puts the same video on both.</p></div>
+    <div><div class="art"><div class="screen" style="background-image:url(posters/porsche-911.jpg)"></div><span class="pill">App closed · still playing</span></div><p><b>Keeps playing.</b> The wallpaper runs on its own, so you can quit the app.</p></div>
+    <div><div class="art"><span class="pill">Log in</span><span aria-hidden="true">→</span><div class="screen" style="background-image:url(posters/ember-eyes.jpg)"></div></div><p><b>Back after restart.</b> Wallivra opens at login and restores your choice.</p></div>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2>Everything you need.<span>Nothing you don't.</span></h2>
+  <ul class="grid"><li><h3>Search and tags</h3><p>Find a mood fast: rain, dark, night, your favourite series.</p></li><li><h3>Hover to preview</h3><p>Point at a card and the video plays before you choose.</p></li><li><h3>Multiple displays</h3><p>Pick which screen gets which wallpaper.</p></li><li><h3>Easy on the battery</h3><p>Quality steps down on battery or when windows cover the desktop.</p></li><li><h3>Always silent</h3><p>No sound, ever. Your music and calls stay yours.</p></li><li><h3>Small download</h3><p>A 4.2 MB installer. Videos arrive in the background.</p></li><li><h3>Recovers by itself</h3><p>If the player stops unexpectedly, the app starts it again.</p></li><li><h3>No account, no ads</h3><p>Download, open and pick. Nothing to sign up for.</p></li></ul>
+</section>
+
+<section class="wrap">
+  <div class="nums">
+    <div><b>19</b><span>live wallpapers</span></div>
+    <div><b>4.2 MB</b><span>installer</span></div>
+    <div><b>1</b><span>click to set</span></div>
+    <div><b>0</b><span>accounts needed</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Up and running.<span>Three short steps.</span></h2>
+  <ol class="steps">
+    <li><b>Install</b>Open the download and drag Wallivra to Applications.</li>
+    <li><b>Allow it once</b>macOS will say it can't verify the app. In System Settings, Privacy &amp; Security, click Open Anyway.</li>
+    <li><b>Pick a wallpaper</b>Choose a video and click Set Wallpaper.</li>
+  </ol>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>Questions?<span>Answered.</span></h2>
+  <div class="faq"><details><summary>Is Wallivra free?</summary><p>Yes. There is no payment and no account.</p></details><details><summary>Which Macs does it run on?</summary><p>Macs with macOS 14 or later, both Apple silicon and Intel.</p></details><details><summary>Why does macOS warn me the first time?</summary><p>This early build is not notarized by Apple yet. Open System Settings, go to Privacy &amp; Security and click Open Anyway.</p></details><details><summary>Does the wallpaper stop when I quit the app?</summary><p>No. It runs on its own and keeps playing.</p></details><details><summary>Does it work on the lock screen?</summary><p>Setting a wallpaper also sets it on your lock screen. Before macOS 26, macOS asks for your administrator password for this.</p></details><details><summary>Do I need an internet connection?</summary><p>Yes, to download videos. The app keeps them on your Mac once fetched.</p></details></div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <img src="img/icon.png" alt="" width="96" height="96" loading="lazy">
+    <h2>Your desktop,<span>finally moving.</span></h2>
+    <p class="lead">Free live wallpapers for your desktop and lock screen.</p>
+    <div class="actions"><a class="btn" href="Wallivra.dmg" download>Download for Mac</a></div>
+    <p class="fine">macOS 14 or later · Apple silicon and Intel</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#"><img src="img/icon.png" alt="" width="32" height="32" loading="lazy">Wallivra</a><p>Live wallpapers for your Mac.<br>Free, silent and simple.</p></div>
+    <div><h3>Explore</h3><a href="#demo">The app</a><a href="#wallpapers">Wallpapers</a><a href="#features">Features</a></div>
+    <div><h3>Help</h3><a href="#faq">Questions</a></div>
+    <div><h3>Get it</h3><a href="Wallivra.dmg" download>Download for Mac</a><p>macOS 14 or later</p></div>
+  </div>
+  <div class="legal"><span>© 2026 Wallivra</span><span>Artwork and car brands belong to their owners.</span></div>
+</div></footer>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mac = $('.mac'), hero = $('#hero');
+const tick = () => {
+  const d = new Date();
+  $('.time').textContent = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false});
+  $('.date').textContent = d.toLocaleDateString('en-US', {weekday:'long', day:'numeric', month:'long'});
+  $('#now').textContent = $('.time').textContent;
+};
+tick(); setInterval(tick, 10000);
+$('.lock').onclick = () => mac.classList.add('open');
+$('#relock').onclick = () => mac.classList.remove('open');
+$$('.dk').forEach(b => b.onclick = () => {
+  $$('.dk').forEach(x => x.setAttribute('aria-pressed', x === b));
+  hero.poster = `posters/${b.dataset.clip}.jpg`;
+  hero.src = `clips/${b.dataset.clip}.mp4`;
+  hero.play().catch(() => {});
+});
+if (still) hero.controls = true;
+else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? hero.play().catch(() => {}) : hero.pause())).observe(hero);
+
+const shots = {
+  explore: ['img/app-explore.jpg', 'Wallivra collection with search and tag filters', 'Browse the collection, search it, or filter by tag.'],
+  preview: ['img/app-detail.jpg', 'Ember Eyes preview with the Set Wallpaper button', 'Open a wallpaper to watch it full size.'],
+  set: ['img/app-car.jpg', 'Porsche Panamera preview', 'One button sets the desktop and the lock screen.']
+};
+$$('#tabs button').forEach(b => b.onclick = () => {
+  $$('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const [src, alt, cap] = shots[b.dataset.t];
+  $('#shot').src = src; $('#shot').alt = alt; $('#cap').textContent = cap;
+});
+$$('#filters button').forEach(b => b.onclick = () => {
+  $$('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('.wp').forEach(w => w.hidden = !!b.dataset.f && w.dataset.cat !== b.dataset.f);
+});
+// A card plays while it is pointed at, focused or tapped; only one at a time.
+let playing;
+const stop = () => { playing?.querySelector('video')?.remove(); playing = null; };
+const play = card => {
+  if (playing === card) return;
+  stop(); playing = card;
+  const v = Object.assign(document.createElement('video'), {src:`clips/${card.dataset.clip}.mp4`, muted:true, loop:true, playsInline:true, autoplay:true});
+  card.querySelector('div').append(v);
+};
+$$('.wp').forEach(w => { w.onmouseenter = w.onfocus = w.onclick = () => play(w); w.onmouseleave = w.onblur = stop; });
+</script>
+</body>
+</html>
